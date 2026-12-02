@@ -275,7 +275,7 @@
       "us_volume": 60,
       "kd": 19,
       "suggested_slug": "tubescribed-vs-fireflies",
-      "notes": "Different angle from the Fireflies alternative post: direct feature table. Link the two.",
+      "notes": "Different angle from the Fireflies alternative post: direct feature table. Link the two. | 2026-12-02: skipped for the day, Fireflies pages could not be read; still queued.",
       "status": "queued",
       "published_date": null,
       "url": null
@@ -292,10 +292,10 @@
       "us_volume": 1600,
       "kd": 55,
       "suggested_slug": "youtube-video-summarizer-ai",
-      "notes": "Key takeaways asset is the summary angle.",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Key takeaways asset is the summary angle. | Published by daily run; real example: \"7 Steps to Run Effective Meetings as a Project Manager\" (key_takeaways, caption fallback).",
+      "status": "published",
+      "published_date": "2026-12-02",
+      "url": "https://www.tubescribed.com/blog/youtube-video-summarizer-ai"
     },
     {
       "order": 18,
