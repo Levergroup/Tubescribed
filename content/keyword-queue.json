@@ -275,10 +275,10 @@
       "us_volume": 60,
       "kd": 19,
       "suggested_slug": "tubescribed-vs-fireflies",
-      "notes": "Different angle from the Fireflies alternative post: direct feature table. Link the two. | 2026-12-02: skipped for the day, Fireflies pages could not be read; still queued.",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Different angle from the Fireflies alternative post: direct feature table. Link the two. | 2026-12-02: skipped for the day, Fireflies pages could not be read; still queued. | Published by daily run; real example: \"Sales Lead Qualification Call Example (Discovery + BANT)\" (key_takeaways, caption fallback); Fireflies pricing guide and YouTube article read 2026-12-05.",
+      "status": "published",
+      "published_date": "2026-12-05",
+      "url": "https://www.tubescribed.com/blog/tubescribed-vs-fireflies"
     },
     {
       "order": 17,
