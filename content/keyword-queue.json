@@ -358,10 +358,10 @@
       "us_volume": 9900,
       "kd": 43,
       "suggested_slug": "transcribe-youtube-video",
-      "notes": "Different intent from 'how to transcribe ... free': accuracy, no-caption videos, long videos.",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Different intent from 'how to transcribe ... free': accuracy, no-caption videos, long videos. | Published 2026-12-10: 4 ways, caption-failure causes, real example (11:55 tutorial on auto-caption mistakes, caption fallback).",
+      "status": "published",
+      "published_date": "2026-12-10",
+      "url": "https://www.tubescribed.com/blog/transcribe-youtube-video"
     },
     {
       "order": 22,
