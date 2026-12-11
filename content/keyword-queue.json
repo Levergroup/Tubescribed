@@ -374,10 +374,10 @@
       "us_volume": 5000,
       "kd": 68,
       "suggested_slug": "ai-transcription-tool",
-      "notes": "Hard keyword; write the most useful honest comparison.",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Hard keyword; write the most useful honest comparison. | Published 2026-12-11; real example: Voice AI Space speech-to-text explainer (4:32, caption-based). Orders 11, 11.5, 18 skipped: open PRs 16, 19, 26.",
+      "status": "published",
+      "published_date": "2026-12-11",
+      "url": "https://www.tubescribed.com/blog/ai-transcription-tool"
     },
     {
       "order": 23,
