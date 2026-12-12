@@ -390,10 +390,10 @@
       "us_volume": 1800,
       "kd": 70,
       "suggested_slug": "video-to-text-ai-tool",
-      "notes": "",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Published by daily run; real example: \"Transcribe Any Video into Text with TurboScribe\" tutorial (3:44, key_takeaways, caption fallback); channel name not confirmed. Earlier candidates under 5 min rejected. #11, #11.5, #18 skipped: open PRs.",
+      "status": "published",
+      "published_date": "2026-12-12",
+      "url": "https://www.tubescribed.com/blog/video-to-text-ai-tool"
     },
     {
       "order": 24,
