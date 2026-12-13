@@ -406,10 +406,10 @@
       "us_volume": 3500,
       "kd": 65,
       "suggested_slug": "youtube-to-text",
-      "notes": "Short, practical.",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Short, practical. | Published 2026-12-13; real example: How to Transcribe a YouTube Video | Video to Text (2:27).",
+      "status": "published",
+      "published_date": "2026-12-13",
+      "url": "https://www.tubescribed.com/blog/youtube-to-text"
     },
     {
       "order": 25,
