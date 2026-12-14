@@ -422,10 +422,10 @@
       "us_volume": 3500,
       "kd": 65,
       "suggested_slug": "video-transcription-software",
-      "notes": "",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Published by daily run; pricing-model angle; real example: \"How to Create and Edit Captions and Subtitles in YouTube\" (key_takeaways, caption fallback; channel not verifiable, omitted); Sonix pricing read 2026-12-14; Otter/Descript/Rev pages not readable so not quoted.",
+      "status": "published",
+      "published_date": "2026-12-14",
+      "url": "https://www.tubescribed.com/blog/video-transcription-software"
     },
     {
       "order": 26,
