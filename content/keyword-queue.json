@@ -434,10 +434,10 @@
       "type": "Tool Page",
       "free_tool": "youtube-to-social-captions",
       "suggested_slug": "youtube-video-to-twitter-thread",
-      "notes": "X Thread output from any YouTube video | Secondary: youtube to x thread, video to twitter thread. Link to /blog/repurpose-youtube-video-to-social-media.",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "X Thread output from any YouTube video | Secondary: youtube to x thread, video to twitter thread. Link to /blog/repurpose-youtube-video-to-social-media. | Published by daily run; real example: \"How To Create A Twitter/X Thread (Easy Guide)\" (x_thread, caption fallback); YouTLDR and Taskade pages read 2026-12-15.",
+      "status": "published",
+      "published_date": "2026-12-15",
+      "url": "https://www.tubescribed.com/blog/youtube-video-to-twitter-thread"
     },
     {
       "order": 27,
