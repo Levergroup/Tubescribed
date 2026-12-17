@@ -446,10 +446,10 @@
       "type": "Blog Post",
       "free_tool": "youtube-transcript-generator",
       "suggested_slug": "transcribe-youtube-video-without-captions",
-      "notes": "Audio transcription works with or without captions; falls back to captions and labels it | Must not target 'transcribe youtube video' (queue #21); focus on videos with no or bad auto-captions.",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Audio transcription works with or without captions; falls back to captions and labels it | Must not target 'transcribe youtube video' (queue #21); focus on videos with no or bad auto-captions. | Published by daily run; real example: \"How Small Businesses Should Approach Marketing\" (The Business Gay Podcast, key_takeaways, audio transcription).",
+      "status": "published",
+      "published_date": "2026-12-17",
+      "url": "https://www.tubescribed.com/blog/transcribe-youtube-video-without-captions"
     },
     {
       "order": 28,
