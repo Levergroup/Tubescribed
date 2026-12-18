@@ -458,10 +458,10 @@
       "type": "Tool Page",
       "free_tool": "youtube-to-blog-post",
       "suggested_slug": "youtube-video-to-slides",
-      "notes": "Slide Outline output: turn a video into a presentation outline | Secondary: youtube video to presentation, video to slide outline. Say 'slide outline', not finished slides.",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Slide Outline output: turn a video into a presentation outline | Secondary: youtube video to presentation, video to slide outline. Say 'slide outline', not finished slides. | Published 2026-12-18; real example: Storytelling with Data 8-min PPT planning clip.",
+      "status": "published",
+      "published_date": "2026-12-18",
+      "url": "https://www.tubescribed.com/blog/youtube-video-to-slides"
     },
     {
       "order": 29,
