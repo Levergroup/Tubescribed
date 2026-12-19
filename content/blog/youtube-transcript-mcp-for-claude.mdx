@@ -1,0 +1,136 @@
+---
+title: "YouTube Transcript MCP for Claude: Setup + Test (2026)"
+meta_description: "A YouTube transcript MCP for Claude lets you ask for transcripts in chat. Compare local servers with a hosted connector, plus a real 10-minute test."
+date: "2026-12-19"
+author: "TubeScribed Team"
+author_title: "Content Strategy"
+category: "Guides"
+tags: ["youtube transcript mcp for claude", "claude connector", "mcp server", "youtube transcript", "claude youtube transcript"]
+excerpt: "A YouTube transcript MCP for Claude connects a transcript tool to your chat so you can ask for a video's text in plain English. Here is how the options differ, how to add one, and a real test where we read every line of the output."
+featured_image: "/images/blog/youtube-transcript-mcp-for-claude.png"
+featured_image_alt: "YouTube transcript MCP for Claude: a transcript connector added to a Claude chat"
+photo_query: "developer laptop desk coding"
+photo_query_fallback: "person working laptop office"
+related_posts: ["transcribe-youtube-video-without-captions", "youtube-video-summarizer-ai"]
+faq:
+  - question: "What is a YouTube transcript MCP for Claude?"
+    answer: "It is a connector, built on the Model Context Protocol (MCP), that gives Claude a tool for fetching the transcript of a YouTube video. Instead of copying text out of YouTube yourself, you ask Claude for the transcript and the tool returns it inside the chat."
+  - question: "How do I add a YouTube transcript MCP server to Claude?"
+    answer: "For a hosted (remote) server, Claude's documentation says you add it by its URL as a custom connector, under Customize, then Connectors, then Add custom connector. Local servers work differently: they run on your own computer, and many are installed from the command line."
+  - question: "Does the TubeScribed connector need captions?"
+    answer: "No. TubeScribed transcribes the audio of a public YouTube video, with or without captions, for videos up to 90 minutes. If audio recognition fails, it falls back to the video's captions and labels the result as caption-based."
+  - question: "Is it safe to add a custom connector to Claude?"
+    answer: "Treat it like installing any app. Claude's own documentation warns that custom connectors can reach unverified services, and tells you to connect only to servers from trusted organizations and to review the permissions you are asked to approve."
+  - question: "How many credits does a transcript and an output cost in Claude?"
+    answer: "One credit covers up to 10 minutes of video (rounded up) or one AI output. A 9-minute video plus one output used 2 credits in our test. Credits are only charged after the work succeeds."
+  - question: "Can I use TubeScribed without Claude?"
+    answer: "Yes. You can paste a YouTube link into the TubeScribed app, or use the developer API described on the developers page. The connector is one way in, not the only one."
+---
+
+A **YouTube transcript MCP for Claude** is a connector that gives Claude a tool for fetching a video's transcript, so you can ask for it in plain English instead of copying text out of YouTube. The main choice is where the tool runs and how it gets the text. Some servers run on your own computer and read captions. Others are hosted, and TubeScribed's transcribes the audio. This guide compares the options, shows how adding one works, and walks through a real test where we read every line of the output.
+
+## What a YouTube transcript MCP for Claude actually does
+
+MCP stands for Model Context Protocol. For you, the practical meaning is simple: an MCP server hands Claude extra tools. A transcript server's tool takes a YouTube link and returns text. Claude can then summarise it, pull quotes, or draft content from it.
+
+Without a connector, you do the middle step yourself: open the video, copy the transcript, paste it into the chat. With one, that step happens inside the conversation.
+
+Two things decide whether a transcript connector is any good:
+
+- **Where the transcript comes from.** Many tools read the video's captions. Captions are free, but they are missing or messy on some videos.
+- **What happens after.** A raw transcript is only the start. If you want a blog post, SOP or email sequence, you still have to turn it into one.
+
+## The three ways to get a YouTube transcript into Claude
+
+| Approach | Where it runs | Where the text comes from | Best for |
+|---|---|---|---|
+| Paste the transcript yourself | Nowhere, manual | YouTube's own transcript panel | One-off videos that have captions |
+| Local MCP server | Your computer | Usually captions | Developers who want a free, self-run tool |
+| Hosted connector (TubeScribed) | Hosted, added by URL | Audio, with a caption fallback | Videos without captions, and turning the text into content |
+
+Here is what we can say about each, with sources.
+
+**Local servers.** An open-source example is [youtube-transcript-mcp on GitHub](https://github.com/hancengiz/youtube-transcript-mcp), described as an MCP server for retrieving YouTube transcripts for Claude Code. Its README says it extracts transcripts "from any YouTube video with available captions," runs "as a local Node.js process," and notes that the MCP infrastructure has a 25,000 token response limit, which long videos with timestamps can exceed. It also says not every video has a transcript. Those are the README's own statements, read today. If you are comfortable with the command line and only need captions, this is a fair option.
+
+**Hosted connectors.** Claude's documentation says a remote server is added "by its URL as a custom connector." You do not install anything on your machine. TubeScribed works this way and is described on our [Claude integration page](/integrations/claude).
+
+<FreeToolCard tool="youtube-transcript-generator" note="Want to see what a transcript looks like before you set anything up? Paste a public YouTube link here first." />
+
+## How adding a connector to Claude works
+
+Claude's [documentation on custom connectors](https://claude.com/docs/connectors/custom/remote-mcp) describes the path for individual plans: go to **Customize**, then **Connectors**, click **Add custom connector**, enter the server URL, and click **Add**. The page says remote servers by URL work on the Free, Pro, Max, Ultra, Team and Enterprise plans, and that the Free plan allows one custom connector. On Team and Enterprise plans, an organization Owner adds the connector first, and members then connect to it.
+
+For TubeScribed specifically, the connector URL and the sign-in steps are on the [Claude integration page](/integrations/claude). Developers who would rather call TubeScribed from code can read the [developers page](/developers).
+
+### A security note you should not skip
+
+The same Claude documentation includes a warning that custom connectors "allow connections to unverified services," and that Claude can perform actions within them. Its advice is to connect only to servers from trusted organizations, review the permissions you are asked to approve, and be aware of prompt injection risks. That applies to every connector, ours included. Read what you are approving.
+
+## Why captions-only is not always enough
+
+If a connector only reads captions, it fails on exactly the videos you may care about: a fresh upload whose captions are not ready, a video with captions switched off, or one where the auto-captions are badly wrong. Our guide to [transcribing a YouTube video without captions](/blog/transcribe-youtube-video-without-captions) goes through those cases in detail.
+
+TubeScribed transcribes the audio of a public YouTube video, with or without captions, for videos up to 90 minutes. If audio recognition fails, it falls back to captions and labels the result as caption-based. That label matters, because it tells you how much checking the text needs.
+
+You can also go beyond the transcript. TubeScribed offers 15 output types, including Blog Post, Email Newsletter, Social Posts, Brand SOP, X Thread, Show Notes, FAQ Document, Key Takeaways, Slide Outline and Training Guide. The point of using it inside Claude is that transcript and output happen in one conversation.
+
+## Real example: we ran a 9-minute video through the TubeScribed connector
+
+We picked a public video about the topic itself: [Claude MCP Connectors Explained: How They Actually Work (FREE 2026 Tutorial)](https://www.youtube.com/watch?v=vRmY9NHP3t4). The channel name was not visible in the data we got back, so we do not name one. The video runs 9 minutes 36 seconds, and the presenter shows adding connectors in Claude Desktop, connecting Google Drive and asking Claude to organise files.
+
+Here is what happened:
+
+1. The first transcript request came back as pending, so we asked again with the same link and the finished transcript arrived.
+2. The transcript was 1,279 words and TubeScribed labelled it "from captions", meaning it was caption-based, not audio-based, for this video.
+3. We then generated a **Key Takeaways** output. To keep the request short, we passed an abridged copy of the transcript (the key passages, about 450 words), not the full text.
+4. Credit cost: 1 credit for the transcript (a video up to 10 minutes) plus 1 credit for the output, so 2 credits in total.
+
+The output ran to about 500 words, with a summary and eight takeaways. Here is a short excerpt:
+
+> **Centralize Your Tech Stack via the "Customize" Menu.** Navigate to Claude Desktop > Customize > Connectors to link your primary work tools (Figma, GitHub, Notion, etc.).
+>
+> **Maintain Control with "Permission-Gated" Actions.** Before the AI deletes a file or modifies a database (e.g., in Supabase), it will prompt for a "Go Ahead" permission.
+
+**What we had to check and fix:**
+
+- **Details the video does not support.** The output said the presenter used "Claude 3 Haiku". The video only says "the Haiku model". It also said Claude can "analyze file contents" to organise files. The presenter never says that, only that Claude asked questions and then organised the Drive.
+- **Added claims.** One takeaway says n8n connects "using its URL and API keys", while the video says URL and APIs. Another describes "irreversible changes" and "auditing the AI's logic", which are the output's words, not the presenter's.
+- **Padding.** A closing line about 2025 and 2026 and a shift from "assistant" to "agent" is commentary the video does not make. We would cut it.
+- **The video itself.** The captions had obvious errors: Claude appears as "Cloud" and MCP appears as "MCB" in places. That is why the caption-based label matters.
+
+Our verdict: the takeaways were useful as a skim of a short tutorial, and the Customize > Connectors path matches Claude's own documentation. But you cannot publish this output without reading it against the video.
+
+<BlogCTA />
+
+## When TubeScribed is not the right tool
+
+A hosted connector is not always the answer. Pick something else when:
+
+- **You only need free captions and are happy running your own server.** A local open-source server fits, as long as you accept its stated limits.
+- **The video is not a public YouTube video.** TubeScribed works from public YouTube URLs only.
+- **The video is longer than 90 minutes.** That is the limit, so split the recording first.
+- **You need one quick transcript and nothing else.** YouTube's own transcript panel is free. Our guide to [how to transcribe YouTube videos free](/blog/how-to-transcribe-youtube-videos-free) shows it step by step.
+
+If you mainly want the text and a quick tidy-up, our guide to [YouTube to text](/blog/youtube-to-text) covers that without any connector.
+
+## A checklist before you trust any YouTube transcript MCP for Claude
+
+1. You know whether the text comes from audio or captions, and the tool says which.
+2. You have read the permissions before approving them.
+3. You can name the video's length limit and what happens past it.
+4. You know what a transcript and an output cost in credits.
+5. You will read the output against the video before publishing anything.
+
+If you plan to turn one video into several formats, our [guide to repurposing YouTube content](/blog/repurpose-youtube-content) shows how the pieces fit.
+
+## Your next step
+
+Pick one public YouTube video you already know well. Run it through a YouTube transcript MCP for Claude, then compare the output to what you remember of the video. The mistakes you spot in the first five minutes tell you how much editing the tool will need.
+
+<NextStepsBlock steps={[
+  { label: "Set up the Claude connector", description: "Add TubeScribed to Claude from the integration page", href: "/integrations/claude" },
+  { label: "Read: transcribe a YouTube video without captions", description: "What to do when captions are missing or wrong", href: "/blog/transcribe-youtube-video-without-captions" },
+  { label: "Start free with TubeScribed", description: "New users get free credits, no credit card needed", href: "https://app.tubescribed.com/signup" }
+]} />
+
+<BlogCTA variant="final" />

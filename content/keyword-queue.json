@@ -470,10 +470,10 @@
       "type": "Blog Post",
       "free_tool": "youtube-transcript-generator",
       "suggested_slug": "youtube-transcript-mcp-for-claude",
-      "notes": "Use TubeScribed inside Claude as a connector (MCP); developer API | Secondary: claude youtube transcript, youtube mcp server. Link /integrations/claude and /developers. Only what FACTS.md says.",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Use TubeScribed inside Claude as a connector (MCP); developer API | Secondary: claude youtube transcript, youtube mcp server. Link /integrations/claude and /developers. Only what FACTS.md says. | Published by daily run; real example: \"Claude MCP Connectors Explained: How They Actually Work (FREE 2026 Tutorial)\" (9:36, key_takeaways, caption fallback, 2 credits, channel not verifiable so omitted); Claude custom connector docs and hancengiz MCP readme read 2026-12-19; pack: paused.",
+      "status": "published",
+      "published_date": "2026-12-19",
+      "url": "https://www.tubescribed.com/blog/youtube-transcript-mcp-for-claude"
     },
     {
       "order": 30,
