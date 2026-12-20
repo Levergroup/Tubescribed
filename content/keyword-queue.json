@@ -482,10 +482,10 @@
       "type": "Blog Post",
       "free_tool": "youtube-transcript-generator",
       "suggested_slug": "youtube-transcript-api",
-      "notes": "Developer API for transcripts + outputs | Link /developers. Do not invent endpoints, limits or pricing beyond the site.",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Developer API for transcripts + outputs | Link /developers. Do not invent endpoints, limits or pricing beyond the site. | Published 2026-12-20; real example: What is an API and how does it work (Yzx7ihtCGBs), key_takeaways",
+      "status": "published",
+      "published_date": "2026-12-20",
+      "url": "https://www.tubescribed.com/blog/youtube-transcript-api"
     },
     {
       "order": 31,

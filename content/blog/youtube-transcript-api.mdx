@@ -1,0 +1,143 @@
+---
+title: "YouTube Transcript API: 4 Options Compared (2026)"
+meta_description: "A YouTube transcript API can read captions or transcribe audio. Compare four options, their stated limits, and a real 7-minute test with TubeScribed's tools."
+date: "2026-12-20"
+author: "TubeScribed Team"
+author_title: "Content Strategy"
+category: "Guides"
+tags: ["youtube transcript api", "transcript api", "developer api", "youtube transcript", "api key"]
+excerpt: "A YouTube transcript API takes a video link or ID and returns the text. The real differences are where the text comes from, what breaks, and what you can do with it afterwards. Here are four options, compared from their own pages."
+featured_image: "/images/blog/youtube-transcript-api.png"
+featured_image_alt: "YouTube transcript API options compared: a video link sent in a request and a transcript returned"
+photo_query: "developer laptop code screen"
+photo_query_fallback: "person working laptop office"
+related_posts: ["youtube-transcript-mcp-for-claude", "transcribe-youtube-video-without-captions"]
+faq:
+  - question: "What is a YouTube transcript API?"
+    answer: "It is a service or library you call from code, giving it a YouTube video link or ID and getting the transcript back, usually as JSON or plain text. Some read the video's captions. Others, like TubeScribed's API, transcribe the audio."
+  - question: "Do I need captions for a YouTube transcript API to work?"
+    answer: "It depends on the tool. The Microsoft Learn page for one connector says transcripts must be available for the video, either auto-generated or uploaded by the creator. TubeScribed transcribes the audio, so it works with or without captions, and falls back to captions only if audio recognition fails."
+  - question: "Why does an unofficial YouTube transcript library stop working in the cloud?"
+    answer: "The README of one popular open-source library says YouTube has started blocking most IP addresses known to belong to cloud providers, so you will most likely see blocked-request errors when you deploy there. It also says its code uses an undocumented part of YouTube, with no guarantee it keeps working."
+  - question: "How do I get a TubeScribed API key?"
+    answer: "Sign in to your TubeScribed account, open Settings, then API Keys, and create a key. You send it as a Bearer token in the Authorization header. The developers page has the current steps and examples."
+  - question: "What are the TubeScribed API limits?"
+    answer: "According to the developers page, the rate limit is 10 requests per minute per key, and videos can be up to 90 minutes. Transcription uses 1 credit per started 10 minutes of video, and generating an output uses 1 credit. Failed calls are not charged."
+  - question: "Can I turn the transcript into a blog post or SOP through the API?"
+    answer: "Yes. The generate_asset tool turns a video or transcript into one of TubeScribed's output types, such as a blog post, SOP or email newsletter. It costs 1 credit per output."
+---
+
+A **YouTube transcript API** takes a video link or ID and returns the text of what was said. The choice that matters is where that text comes from. Some options read the video's captions, which is cheap but breaks when captions are missing. Others transcribe the audio, which works on more videos. This guide compares four options using each one's own documentation, then shows a real test of TubeScribed's tools on a 7-minute video, including what we had to fix.
+
+## What a YouTube transcript API actually does
+
+You send a request that identifies a video. You get back a transcript, and often some extras such as timestamps, language or word count. That is the whole job. Everything else is about reliability and what you do with the text.
+
+Three questions separate the options:
+
+- **Source:** does it read captions, or transcribe the audio?
+- **Stability:** does it use a documented route, or something that can change without notice?
+- **After the transcript:** do you get only text, or can you turn it into a blog post, SOP or email?
+
+If you only need a transcript once, you do not need an API. Our guide to [how to transcribe YouTube videos free](/blog/how-to-transcribe-youtube-videos-free) covers YouTube's built-in panel.
+
+## Four ways to get a YouTube transcript through code
+
+| Option | Type | Where the text comes from | Stated catches |
+|---|---|---|---|
+| [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) | Open-source library | YouTube's transcripts, no API key needed | Undocumented endpoint; cloud IPs often blocked |
+| [SerpApi YouTube Video Transcript API](https://serpapi.com/youtube-video-transcript) | Paid scraping API | Existing YouTube transcripts, with language and type options | Needs a SerpApi key; returns a default transcript if your choice is missing |
+| [Microsoft Learn YouTube Transcript connector](https://learn.microsoft.com/en-us/connectors/youtubetranscript) | Third-party Power Platform connector | YouTube's internal API | Transcript must exist; can change without notice |
+| [TubeScribed API](/developers) | Hosted REST API | Audio, with a caption fallback | Public videos up to 90 minutes; credits and rate limit apply |
+
+Here is what each page says, read today.
+
+**The open-source library.** Its README says the library does "not require an API key nor a headless browser." It also carries a warning that the code "uses an undocumented part of the YouTube API," with no guarantee it keeps working. On deployment, the README says YouTube has "started blocking most IPs that are known to belong to cloud providers," so you will most likely hit blocked-request errors on cloud hosting. It suggests rotating residential proxies and adds that even a proxy does not guarantee you will not be blocked. For a script on your own machine, that is a fair trade. For a product, plan for it.
+
+**SerpApi.** Its page describes a transcript endpoint you call with a video ID, your key and an engine name. You can ask for a language, a transcript type such as auto-generated, and a format such as JSON or Markdown. The page says that if the language, title or type you ask for is missing, it returns the default transcript and marks it as selected, so you should check that flag. We could not find a per-call price on the page, so check SerpApi's own pricing before you commit.
+
+**The Microsoft Learn connector.** This is a third-party connector for Power Platform tools, described as a service that retrieves transcripts "using the internal YouTube API." The page says transcripts must be available for the video, either auto-generated or manually uploaded by the creator, that it only works with public videos, and that the internal API "may change without notice." It lists a throttle of 100 calls per 60 seconds per connection.
+
+**TubeScribed.** The developers page describes a REST API with four tools behind one endpoint. You send a request naming the tool and its input, with your key as a Bearer token. We cover it below.
+
+<FreeToolCard tool="youtube-transcript-generator" note="Not writing code? Paste a public YouTube link into the free tool and see what a transcript looks like first." />
+
+## Why captions-only is the usual failure point
+
+If an option reads existing captions, it fails on exactly the videos that are awkward: a fresh upload whose captions are not ready, a video with captions switched off, or one where auto-captions are badly wrong. Our guide to [transcribing a YouTube video without captions](/blog/transcribe-youtube-video-without-captions) goes through each case.
+
+TubeScribed transcribes the audio of a public YouTube video, with or without captions, for videos up to 90 minutes. If audio recognition fails, it falls back to the video's captions and labels the result as caption-based. That label tells you how much checking the text needs, and we saw it in our test below.
+
+## How the TubeScribed API works
+
+Based on the [developers page](/developers):
+
+1. **Get a key.** In your TubeScribed account, open Settings, then API Keys, and create one.
+2. **Send a request.** One endpoint takes the tool name and its input, with the key in the Authorization header.
+3. **Read the JSON.** For a transcript you get the title, transcript, word count and duration.
+
+The four tools are `transcribe_video`, `generate_asset`, `list_asset_types` and `get_usage`. The first two do the work. `list_asset_types` shows the output types, and `get_usage` shows what you have left.
+
+The limits are published too. The rate limit is 10 requests per minute per key, and over the limit you get a 429 error. A 422 means the video cannot be processed: private, removed or over 90 minutes. Long videos run in the background, so if a call returns a pending status, repeat the same request a minute or two later and you get the result without a second charge.
+
+On cost, 1 credit covers up to 10 minutes of video (rounded up), and each generated output is 1 credit. A 4-minute video is 1 credit, a 23-minute video is 3. Failed calls are not charged. Plan credit amounts are on the [pricing page](/pricing).
+
+## Real example: we ran a 7-minute video through TubeScribed
+
+We picked a public video on the topic: [What is an API and how does it work? (In plain English)](https://www.youtube.com/watch?v=Yzx7ihtCGBs). The channel name was not returned by the tool, so we do not name one. It runs 7 minutes 12 seconds, and the presenter explains APIs with a passport-office comparison, then calls a news API from a browser.
+
+We used the TubeScribed tools in Claude, which are the same transcribe and generate tools the API exposes. We did not make raw HTTP calls.
+
+1. The first transcript request came back as pending. We asked again with the same link and the finished transcript arrived.
+2. The transcript was 1,233 words, labelled "from captions", so it was caption-based for this video.
+3. We generated a **Key Takeaways** output. We passed a trimmed copy of the transcript, with the sponsor read removed.
+4. Credit cost: 1 credit for the transcript (a video up to 10 minutes) plus 1 credit for the output, so 2 credits.
+
+The output ran to about 560 words, with a summary and eight takeaways. Here is an excerpt:
+
+> **View APIs as the "Passport Office" of Software:** Think of an API not as the system itself, but as the interface layer (the "lady at the counter"). You provide specific inputs (forms/photos) and receive a specific output (passport) without needing to understand the internal processing logic.
+>
+> **Adopt JSON as Your Universal Language:** APIs typically return data in JSON because it uses well-defined fields like author and title.
+
+**What we had to check and fix:**
+
+- **Claims the video does not make.** The output said API keys let providers "monitor usage volume" and "block unauthorized users." The presenter only says a key identifies the app, so the provider has a record of who is accessing it.
+- **Added advice.** Lines such as never sharing keys in public repositories, or "renting" features to save budget, are the output's own advice, not the video's.
+- **Framing.** The output framed everything as "business intelligence." The video is a beginner explainer. We would retitle it.
+- **Field names.** The output named parameters such as `sortBy`. The presenter says "sort" and does not read the names out.
+
+Our verdict: the takeaways were a good skim of a short beginner video, but not publishable without reading them against it.
+
+<BlogCTA />
+
+## When TubeScribed is not the right tool
+
+Pick something else when:
+
+- **You only need raw captions in a script on your own computer.** A free open-source library fits, if you accept its stated limits.
+- **The video is private, not on YouTube, or over 90 minutes.** TubeScribed works from public YouTube URLs only, up to 90 minutes.
+- **You need very high request volume.** The published limit is 10 requests per minute per key. Check it against your volume first.
+- **You already run a Power Platform flow and want a no-code connector.** The Microsoft Learn connector is built for that, so read its limits first.
+- **You want to chat, not code.** The [Claude connector](/blog/youtube-transcript-mcp-for-claude) lets you ask for a transcript in plain English.
+
+## Checklist before you pick a YouTube transcript API
+
+1. You know whether the text comes from audio or captions, and the tool says which.
+2. You have read the stated limits: rate limit, maximum video length, error codes.
+3. You know what happens when a transcript is missing.
+4. You have a plan if the route changes or your host's IP is blocked.
+5. You know what a transcript and an output cost, and you read outputs against the video before publishing.
+
+If you plan to turn one video into several formats, our [guide to repurposing YouTube content](/blog/repurpose-youtube-content) shows how the pieces fit.
+
+## Your next step
+
+Pick one public YouTube video you know well. Run it through two options from the table, then compare the text with what you remember. The differences in the first five minutes show which one fits your project.
+
+<NextStepsBlock steps={[
+  { label: "Read the TubeScribed API docs", description: "Endpoint, tools, limits and error codes", href: "/developers" },
+  { label: "Read: YouTube transcript MCP for Claude", description: "Use the same tools in plain English instead of code", href: "/blog/youtube-transcript-mcp-for-claude" },
+  { label: "Start free with TubeScribed", description: "New users get free credits, no credit card needed", href: "https://app.tubescribed.com/signup" }
+]} />
+
+<BlogCTA variant="final" />
