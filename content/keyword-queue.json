@@ -494,10 +494,10 @@
       "type": "Tool Page",
       "free_tool": "youtube-transcript-generator",
       "suggested_slug": "youtube-video-to-key-takeaways",
-      "notes": "Key Takeaways output: skimmable notes from long videos (up to 90 min) | Different from 'youtube video summarizer ai' (queue #17): focus on takeaways/notes for teams and students.",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Key Takeaways output: skimmable notes from long videos (up to 90 min) | Different from 'youtube video summarizer ai' (queue #17): focus on takeaways/notes for teams and students. | Published by daily run; real example: Celeste Headlee TED talk on conversation (11:45, key_takeaways, caption-based transcript, 3 credits). #11, #11.5, #18 skipped: open PRs 16, 19, 26.",
+      "status": "published",
+      "published_date": "2026-12-21",
+      "url": "https://www.tubescribed.com/blog/youtube-video-to-key-takeaways"
     },
     {
       "order": 32,
