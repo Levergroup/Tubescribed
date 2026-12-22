@@ -506,10 +506,10 @@
       "type": "Tool Page",
       "free_tool": "youtube-to-blog-post",
       "suggested_slug": "youtube-video-to-sales-script",
-      "notes": "Sales Script output from webinars and demos | Public YouTube videos only.",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Sales Script output from webinars and demos | Public YouTube videos only. | Published by daily run; real example: Michelle Villalobos \"The Best Discovery Call & Sales Script For Coaches\" (sales_script), flags invented proof/objection lines.",
+      "status": "published",
+      "published_date": "2026-12-22",
+      "url": "https://www.tubescribed.com/blog/youtube-video-to-sales-script"
     },
     {
       "order": 33,
