@@ -518,10 +518,10 @@
       "type": "Tool Page",
       "free_tool": "youtube-to-blog-post",
       "suggested_slug": "youtube-video-to-case-study",
-      "notes": "Case Study output from customer interview videos | No invented customer results in examples.",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Case Study output from customer interview videos | No invented customer results in examples. | Published 2026-12-23; real example: lW6XE7L2PHg (tool invented results; flagged).",
+      "status": "published",
+      "published_date": "2026-12-23",
+      "url": "https://www.tubescribed.com/blog/youtube-video-to-case-study"
     },
     {
       "order": 34,
