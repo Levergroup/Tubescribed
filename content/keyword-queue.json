@@ -530,10 +530,10 @@
       "type": "Tool Page",
       "free_tool": "youtube-to-social-captions",
       "suggested_slug": "youtube-video-to-ad-copy",
-      "notes": "Ad Copy output from product and explainer videos",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Ad Copy output from product and explainer videos | Published 2026-12-24; real example: Harry Delmege Yapper Ad talk (7zCLVmZCoQQ); orders 11, 11.5, 18 skipped this run because PRs #16, #19, #26 are open.",
+      "status": "published",
+      "published_date": "2026-12-24",
+      "url": "https://www.tubescribed.com/blog/youtube-video-to-ad-copy"
     },
     {
       "order": 35,
