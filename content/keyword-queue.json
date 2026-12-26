@@ -554,10 +554,10 @@
       "type": "Blog Post",
       "free_tool": "youtube-to-social-captions",
       "suggested_slug": "youtube-video-to-content-ideas",
-      "notes": "Content Ideas output: a content calendar from one video | Secondary: content ideas from youtube video, video to content calendar. Link pillar /blog/repurpose-youtube-content.",
-      "status": "queued",
-      "published_date": null,
-      "url": null
+      "notes": "Content Ideas output: a content calendar from one video | Secondary: content ideas from youtube video, video to content calendar. Link pillar /blog/repurpose-youtube-content. | Published by daily run; real example: Flick \"How to Make a Month's Worth of Content in 1 Day\" (content_ideas).",
+      "status": "published",
+      "published_date": "2026-12-26",
+      "url": "https://www.tubescribed.com/blog/youtube-video-to-content-ideas"
     }
   ],
   "hold": [
